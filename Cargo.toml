@@ -1,0 +1,17 @@
+[package]
+name = "astroid-accel"
+version = "4.4.0-dev0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "_accel"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29", features = ["extension-module", "abi3-py310"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

@@ -17,6 +17,7 @@ from typing import (
 )
 
 from astroid import nodes, util
+from astroid._accel import nodes_of_class as _nodes_of_class
 from astroid.context import InferenceContext
 from astroid.exceptions import (
     AstroidError,
@@ -514,19 +515,7 @@ class NodeNG:
 
         :returns: The node of the given types.
         """
-        if isinstance(self, klass):
-            yield self
-
-        if skip_klass is None:
-            for child_node in self.get_children():
-                yield from child_node.nodes_of_class(klass, skip_klass)
-
-            return
-
-        for child_node in self.get_children():
-            if isinstance(child_node, skip_klass):
-                continue
-            yield from child_node.nodes_of_class(klass, skip_klass)
+        return _nodes_of_class(self, klass, skip_klass)
 
     @cached_property
     def _assign_nodes_in_scope(self) -> list[nodes.Assign]:
